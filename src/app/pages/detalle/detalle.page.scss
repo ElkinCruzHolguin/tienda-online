@@ -1,0 +1,74 @@
+.detalle-content {
+  --background: #1a1a2e;
+}
+
+.loading-area {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 60vh;
+}
+
+.detalle-container {
+  padding: 16px;
+
+  .imagen-area {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 20px;
+
+    img {
+      max-height: 260px;
+      object-fit: contain;
+    }
+  }
+
+  .info-area {
+    .categoria {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 600;
+      margin: 10px 0;
+      line-height: 1.4;
+    }
+
+    .rating-area {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+      span { color: #a0a0b0; font-size: 13px; }
+    }
+
+    .precio {
+      color: #e94560;
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .descripcion {
+      color: #a0a0b0;
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .agregar-btn {
+      --background: #e94560;
+      --border-radius: 12px;
+      height: 52px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+  }
+}

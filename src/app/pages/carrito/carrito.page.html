@@ -1,0 +1,64 @@
+<ion-header>
+  <ion-toolbar color="dark">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/productos" text="Volver"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Mi carrito</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="carrito-content">
+
+  <div class="empty-cart" *ngIf="items.length === 0">
+    <ion-icon name="cart-outline"></ion-icon>
+    <h2>Tu carrito está vacío</h2>
+    <p>Agrega productos para continuar</p>
+    <ion-button (click)="router.navigate(['/productos'])" color="danger">
+      Ver productos
+    </ion-button>
+  </div>
+
+  <div *ngIf="items.length > 0">
+    <ion-list class="carrito-lista">
+      <ion-item *ngFor="let item of items" class="carrito-item">
+        <img [src]="item.producto.image" slot="start" class="item-img" />
+        <ion-label>
+          <p class="item-nombre">{{ item.producto.title | slice:0:35 }}...</p>
+          <p class="item-precio">${{ item.producto.price }}</p>
+          <div class="cantidad-control">
+            <ion-button fill="clear" size="small" (click)="cambiarCantidad(item.producto.id, item.cantidad - 1)">
+              <ion-icon slot="icon-only" name="remove-circle-outline"></ion-icon>
+            </ion-button>
+            <span>{{ item.cantidad }}</span>
+            <ion-button fill="clear" size="small" (click)="cambiarCantidad(item.producto.id, item.cantidad + 1)">
+              <ion-icon slot="icon-only" name="add-circle-outline"></ion-icon>
+            </ion-button>
+          </div>
+        </ion-label>
+        <ion-button slot="end" fill="clear" color="danger" (click)="eliminar(item.producto.id)">
+          <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+        </ion-button>
+      </ion-item>
+    </ion-list>
+
+    <div class="resumen">
+      <div class="resumen-fila">
+        <span>Subtotal</span>
+        <span>${{ total.toFixed(2) }}</span>
+      </div>
+      <div class="resumen-fila">
+        <span>Envío</span>
+        <span class="gratis">Gratis</span>
+      </div>
+      <div class="resumen-fila total">
+        <span>Total</span>
+        <span>${{ total.toFixed(2) }}</span>
+      </div>
+
+      <ion-button expand="block" class="comprar-btn" (click)="confirmarCompra()">
+        Finalizar compra
+      </ion-button>
+    </div>
+  </div>
+
+</ion-content>

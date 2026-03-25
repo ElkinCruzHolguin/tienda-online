@@ -1,0 +1,44 @@
+<ion-header>
+  <ion-toolbar color="dark">
+    <ion-title>TiendaOnline</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="irCarrito()">
+        <ion-icon slot="icon-only" name="cart-outline"></ion-icon>
+      </ion-button>
+      <ion-button (click)="cerrarSesion()">
+        <ion-icon slot="icon-only" name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="productos-content">
+
+  <div class="bienvenida" *ngIf="usuario">
+    <p>Hola, <strong>{{ usuario.nombre }}</strong></p>
+  </div>
+
+  <div class="loading-area" *ngIf="cargando">
+    <ion-spinner name="crescent" color="danger"></ion-spinner>
+    <p>Cargando productos...</p>
+  </div>
+
+  <ion-grid *ngIf="!cargando">
+    <ion-row>
+      <ion-col size="6" *ngFor="let producto of productos">
+        <ion-card class="producto-card" (click)="verDetalle(producto.id)">
+          <img [src]="producto.image" [alt]="producto.title" class="producto-img"/>
+          <ion-card-content>
+            <p class="producto-nombre">{{ producto.title | slice:0:40 }}...</p>
+            <p class="producto-precio">${{ producto.price }}</p>
+            <div class="producto-rating">
+              <ion-icon name="star" color="warning"></ion-icon>
+              <span>{{ producto.rating.rate }}</span>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+</ion-content>

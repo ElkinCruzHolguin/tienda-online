@@ -1,0 +1,41 @@
+<ion-header>
+  <ion-toolbar color="dark">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/productos" text="Volver"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalle</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="detalle-content">
+
+  <div class="loading-area" *ngIf="cargando">
+    <ion-spinner name="crescent" color="danger"></ion-spinner>
+  </div>
+
+  <div class="detalle-container" *ngIf="!cargando && producto">
+    <div class="imagen-area">
+      <img [src]="producto.image" [alt]="producto.title" />
+    </div>
+
+    <div class="info-area">
+      <ion-badge color="medium" class="categoria">{{ producto.category }}</ion-badge>
+      <h1>{{ producto.title }}</h1>
+
+      <div class="rating-area">
+        <ion-icon name="star" color="warning"></ion-icon>
+        <span>{{ producto.rating.rate }} ({{ producto.rating.count }} reseñas)</span>
+      </div>
+
+      <h2 class="precio">${{ producto.price }}</h2>
+
+      <p class="descripcion">{{ producto.description }}</p>
+
+      <ion-button expand="block" class="agregar-btn" (click)="agregarAlCarrito()">
+        <ion-icon slot="start" name="cart-outline"></ion-icon>
+        Agregar al carrito
+      </ion-button>
+    </div>
+  </div>
+
+</ion-content>
